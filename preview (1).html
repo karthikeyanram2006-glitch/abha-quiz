@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Which Abha Are You?</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  background: linear-gradient(135deg, #d8b4f8, #fbcfe8);
+  overflow: hidden;
+}
+
+.container {
+  max-width: 500px;
+  margin: 80px auto;
+  padding: 25px;
+  background: rgba(255, 255, 255, 0.25);
+  backdrop-filter: blur(15px);
+  border-radius: 20px;
+  box-shadow: 0 8px 30px rgba(0,0,0,0.2);
+  text-align: center;
+  color: #2d1b4e;
+  animation: fadeIn 0.6s ease;
+}
+
+button {
+  margin: 10px;
+  padding: 12px 18px;
+  border: none;
+  border-radius: 12px;
+  background: #7c3aed;
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+button:hover {
+  background: #5b21b6;
+  transform: scale(1.05);
+}
+
+img {
+  width: 100%;
+  border-radius: 15px;
+  margin-top: 15px;
+}
+
+@keyframes fadeIn {
+  from {opacity: 0; transform: translateY(15px);}
+  to {opacity: 1; transform: translateY(0);}
+}
+
+/* floating cats */
+.cat {
+  position: absolute;
+  font-size: 28px;
+  animation: float 6s infinite ease-in-out;
+  opacity: 0.8;
+}
+
+.cat:nth-child(1) { top: 10%; left: 5%; }
+.cat:nth-child(2) { top: 70%; left: 85%; }
+.cat:nth-child(3) { top: 40%; left: 90%; }
+.cat:nth-child(4) { top: 80%; left: 10%; }
+
+@keyframes float {
+  0% { transform: translateY(0); }
+  50% { transform: translateY(-20px); }
+  100% { transform: translateY(0); }
+}
+</style>
+</head>
+
+<body>
+
+<div class="cat">🐱</div>
+<div class="cat">🐾</div>
+<div class="cat">😺</div>
+<div class="cat">🐈</div>
+
+<div class="container" id="quiz">
+  <h2>💜 Which Abha Are You? 🐱</h2>
+  <div id="question"></div>
+  <div id="answers"></div>
+</div>
+
+<div class="container" id="result" style="display:none;">
+  <h2 id="resultTitle"></h2>
+  <img id="resultImg">
+</div>
+
+<script>
+let score = 0;
+let currentQ = 0;
+
+const questions = [
+  {
+    q: "Pick a cat personality:",
+    options: [
+      { text: "😼 Chaotic menace", value: 3 },
+      { text: "😌 Calm observer", value: 2 },
+      { text: "🥺 Cuddly baby", value: 1 },
+      { text: "🙄 Ignores everyone", value: 0 }
+    ]
+  },
+  {
+    q: "Pick a cat activity:",
+    options: [
+      { text: "💥 Knocking things off tables", value: 3 },
+      { text: "🌙 Sitting quietly judging", value: 2 },
+      { text: "🧶 Playing with yarn", value: 1 },
+      { text: "💀 Sleeping all day", value: 0 }
+    ]
+  },
+  {
+    q: "Pick a cat vibe:",
+    options: [
+      { text: "🔥 Main character energy", value: 3 },
+      { text: "🌙 Mysterious calm", value: 2 },
+      { text: "✨ Soft and cute", value: 1 },
+      { text: "💀 NPC cat", value: 0 }
+    ]
+  }
+];
+
+function loadQuestion() {
+  const q = questions[currentQ];
+  document.getElementById("question").innerText = q.q;
+
+  let ansHTML = "";
+  q.options.forEach(opt => {
+    ansHTML += `<button onclick="selectAnswer(${opt.value})">${opt.text}</button><br>`;
+  });
+
+  document.getElementById("answers").innerHTML = ansHTML;
+}
+
+function selectAnswer(value) {
+  score += value;
+  currentQ++;
+
+  if (currentQ < questions.length) {
+    loadQuestion();
+  } else {
+    showResult();
+  }
+}
+
+function showResult() {
+  document.getElementById("quiz").style.display = "none";
+  document.getElementById("result").style.display = "block";
+
+  let title = "";
+  let img = "";
+
+  if (score >= 7) {
+    title = "🔥 Slay Abha";
+    img = "1000087440.jpg";
+  } else if (score >= 5) {
+    title = "🌙 Sufi Abha";
+    img = "1000081305.jpg";
+  } else if (score >= 3) {
+    title = "✨ Cute Abha";
+    img = "1000077675.jpg";
+  } else {
+    title = "💀 Abha No";
+    img = "1000074197.jpg";
+  }
+
+  document.getElementById("resultTitle").innerText = title;
+  document.getElementById("resultImg").src = img;
+}
+
+loadQuestion();
+</script>
+
+</body>
+</html>
